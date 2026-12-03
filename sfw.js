@@ -60,4 +60,5 @@ const sfwImages = {
   "yotsuprison.jpg": "https://cdn.imgchest.com/files/739cx9md3m7.jpg",
   "gloupsituski.jpg": "https://cdn.imgchest.com/files/4z9cvx93rj7.jpg",
   "LABAISEEEE.jpg": "https://cdn.imgchest.com/files/4jdcveeem54.jpg",
+  "consent.jpg": "https://cdn.imgchest.com/files/6d5285cdd06f.jpg",
 };
