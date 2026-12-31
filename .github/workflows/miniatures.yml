@@ -1,0 +1,47 @@
+name: Miniatures
+on:
+  push:
+    branches: [main]
+    paths: [sfw.js, outils/miniatures.py]
+  workflow_dispatch:
+    inputs:
+      tout:
+        description: Refaire toutes les miniatures
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: miniatures
+
+jobs:
+  creer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: pip install pillow==11.3.0
+      - name: Creer les miniatures manquantes
+        id: creation
+        continue-on-error: true
+        run: python outils/miniatures.py ${{ inputs.tout && '--tout' || '' }}
+      - name: Enregistrer et republier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add miniatures
+          if git diff --cached --quiet; then echo "Rien a enregistrer"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Met à jour les miniatures"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # Un push fait par une action ne relance pas GitHub Pages tout seul.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - if: steps.creation.outcome == 'failure'
+        run: exit 1
