@@ -158,9 +158,10 @@ dialog { border: 0; color: var(--texte); }
 }
 @media (min-width: 800px) {
   .scene img {
-    width: min(100vw - 176px, (100dvh - 48px) * var(--ratio));
+    width: min(100vw - 176px, (100dvh - 80px) * var(--ratio));
     border-radius: 6px;
   }
+  .scene { padding: 56px 0 24px; }
 }
 .compteur {
   position: absolute;
@@ -186,7 +187,8 @@ dialog { border: 0; color: var(--texte); }
 .visionneuse button:hover { background: #46365d; }
 .visionneuse .fermer { top: 4px; right: 8px; background: none; }
 .actions { position: absolute; top: 8px; right: 64px; display: flex; gap: 8px; }
-.visionneuse .copier, .telecharger {
+.fichier { display: flex; gap: 8px; }
+.visionneuse .copier, .visionneuse .partager, .telecharger {
   position: static;
   display: flex;
   align-items: center;
@@ -201,7 +203,7 @@ dialog { border: 0; color: var(--texte); }
   transition: background-color .15s;
 }
 .telecharger:hover { background: #46365d; }
-.telecharger[hidden] { display: none; }
+.telecharger[hidden], .visionneuse .partager[hidden] { display: none; }
 .visionneuse .copier.fait { background: var(--mauve); color: #20152f; }
 .precedent { left: 20px; top: calc(50% - 24px); }
 .suivant { right: 20px; top: calc(50% - 24px); }
@@ -236,8 +238,16 @@ dialog { border: 0; color: var(--texte); }
   .onglets a { flex: 1; padding-inline: 8px; }
   .galerie { margin-top: 4px; }
   /* Entre les deux fleches, a portee de pouce */
-  .telecharger { position: fixed; left: 50%; bottom: calc(8px + env(safe-area-inset-bottom)); translate: -50%; }
+  .fichier { position: fixed; left: 50%; bottom: calc(8px + env(safe-area-inset-bottom)); translate: -50%; gap: 4px; }
+  .visionneuse .partager { width: 40px; padding: 0; justify-content: center; }
+  .partager span { display: none; }
   .precedent, .suivant { top: auto; bottom: calc(4px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 399px) {
+  .titre h1 { font-size: 1.1rem; }
+  .liens a { padding-inline: 8px; }
+  .liens { margin-right: -8px; }
 }
 
 /* La vignette s'agrandit jusqu'a la visionneuse */

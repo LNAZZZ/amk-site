@@ -109,6 +109,8 @@ function montrer(i) {
   // Seules les images SFW ont une copie sur ce site, donc un telechargement direct.
   const telecharger = $(".telecharger");
   telecharger.hidden = !image.mini;
+  // Menu de partage du telephone ou de Windows ; sans lui, il reste « Copier le lien ».
+  partager.hidden = !image.mini || !navigator.share;
   if (image.mini) {
     const ext = image.url.split(".").pop().replace(/^png$/i, "jpg");
     telecharger.href = `telecharger/${image.id}.${ext}`;
@@ -182,6 +184,11 @@ copier.onclick = async () => {
   minuteur = setTimeout(etatCopie, 2000, "Copier le lien");
 };
 
+// On partage la page de l'image : c'est elle qui porte l'apercu.
+const partager = $(".partager");
+partager.onclick = () => navigator.share({ title: "AkaMoonKana", url: location.href })
+  .catch(e => { if (e.name !== "AbortError") copier.click(); });
+
 function aller(pas) {
   const liste = listes[onglet], i = (index + pas + liste.length) % liste.length;
   history.replaceState({ onglet }, "", adresse(liste[i]));
@@ -197,7 +204,9 @@ $(".precedent").onclick = () => aller(-1);
 $(".suivant").onclick = () => aller(1);
 $(".fermer").onclick = quitter;
 visionneuse.addEventListener("cancel", e => { e.preventDefault(); quitter(); });
-visionneuse.addEventListener("keydown", e => {
+// Sur la page entiere : si le bouton actif disparait, la visionneuse perd le focus.
+addEventListener("keydown", e => {
+  if (!visionneuse.open) return;
   if (e.key === "Escape") { e.preventDefault(); quitter(); }
   else if (e.key === "ArrowRight") aller(1);
   else if (e.key === "ArrowLeft") aller(-1);
