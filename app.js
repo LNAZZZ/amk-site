@@ -104,6 +104,7 @@ new ResizeObserver(() => {
 // --- Visionneuse ---
 function montrer(i) {
   index = i;
+  etatCopie("Copier le lien");
   const liste = listes[onglet], image = liste[i];
   $("#compteur").textContent = `${i + 1} / ${liste.length}`;
   grande.alt = `Image ${i + 1}`;
@@ -154,6 +155,24 @@ function refermer() {
     vignette.focus({ preventScroll: true });
   });
 }
+
+// L'adresse affichee est toujours celle de l'image ouverte.
+const copier = $(".copier");
+let minuteur;
+function etatCopie(texte, fait = false) {
+  clearTimeout(minuteur);
+  copier.lastElementChild.textContent = texte;
+  copier.classList.toggle("fait", fait);
+}
+copier.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(location.href);
+    etatCopie("Lien copié", true);
+  } catch {
+    etatCopie("Copie impossible");
+  }
+  minuteur = setTimeout(etatCopie, 2000, "Copier le lien");
+};
 
 function aller(pas) {
   const liste = listes[onglet], i = (index + pas + liste.length) % liste.length;

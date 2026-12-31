@@ -185,6 +185,19 @@ dialog { border: 0; color: var(--texte); }
 }
 .visionneuse button:hover { background: #46365d; }
 .visionneuse .fermer { top: 4px; right: 8px; background: none; }
+.visionneuse .copier {
+  top: 8px;
+  right: 64px;
+  display: flex;
+  gap: 8px;
+  width: auto;
+  height: 40px;
+  padding: 0 16px 0 12px;
+  border-radius: 99px;
+  font: inherit;
+  font-weight: 600;
+}
+.visionneuse .copier.fait { background: var(--mauve); color: #20152f; }
 .precedent { left: 20px; top: calc(50% - 24px); }
 .suivant { right: 20px; top: calc(50% - 24px); }
 
