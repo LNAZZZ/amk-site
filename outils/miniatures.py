@@ -1,4 +1,5 @@
-"""Cree les miniatures WebP des images de sfw.js, plus miniatures/index.js (dimensions).
+"""Cree les miniatures WebP des images de sfw.js, plus miniatures/index.js (dimensions)
+et une page i/<id>.html par image : son apercu pour Discord, puis renvoi vers la galerie.
 
 Lance automatiquement par .github/workflows/miniatures.yml quand sfw.js change.
 nsfw.js est volontairement ignore : ce depot est public et GitHub interdit d'y heberger
@@ -20,6 +21,29 @@ RACINE = Path(__file__).resolve().parent.parent
 DOSSIER = RACINE / "miniatures"
 INDEX = DOSSIER / "index.js"
 LARGEURS = (360, 720)
+PAGES = RACINE / "i"
+SITE = "https://amk.lonaoz.be"
+PAGE = """<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>AkaMoonKana</title>
+  <meta name="theme-color" content="#c0a3ea">
+  <meta property="og:site_name" content="AkaMoonKana">
+  <meta property="og:title" content="Fancomic de Mame1645">
+  <meta property="og:description" content="Traduit en français par AkaMoonKana.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{site}/i/{id}">
+  <meta property="og:image" content="{site}/miniatures/{id}-720.webp">
+  <meta property="og:image:width" content="{l}">
+  <meta property="og:image:height" content="{h}">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>html {{ background: #17121e; color: #f3eef9 }} a {{ color: inherit }}</style>
+  <script>location.replace("/#sfw/{id}")</script>
+</head>
+<body><noscript><a href="/miniatures/{id}-720.webp">Voir l'image</a></noscript></body>
+</html>
+"""
 URL = re.compile(r'"(https://cdn\.imgchest\.com/files/([a-z0-9]+)\.\w+)"', re.I)
 
 
@@ -62,6 +86,14 @@ def main(tout=False):
                     nouveau[ident] = ancien[ident]
     for f in DOSSIER.glob("*.webp"):
         if f.stem.rsplit("-", 1)[0] not in nouveau:
+            f.unlink()
+    PAGES.mkdir(exist_ok=True)
+    for ident, (l, h) in nouveau.items():
+        cible = min(720, l)
+        page = PAGE.format(site=SITE, id=ident, l=cible, h=max(1, round(h * cible / l)))
+        (PAGES / f"{ident}.html").write_text(page, "utf8", newline="\n")
+    for f in PAGES.glob("*.html"):
+        if f.stem not in nouveau:
             f.unlink()
     lignes = ",\n".join(f'  "{i}": {json.dumps(d)}' for i, d in nouveau.items())
     INDEX.write_text("const miniatures = {\n" + lignes + "\n};\n", "utf8", newline="\n")

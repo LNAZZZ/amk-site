@@ -30,9 +30,19 @@ $("#accepter").onclick = () => {
 $("#refuser").onclick = () => majorite.close();
 majorite.addEventListener("close", () => {
   if (majeur) return;
-  history.replaceState(null, "", "#" + (onglet || "sfw"));
+  history.replaceState(null, "", "/#" + (onglet || "sfw"));
   suivreAdresse();
 });
+
+// --- Adresses ---
+// #sfw, #nsfw, #tout pour les onglets. Une image SFW a sa page /i/<id>, qui porte son apercu
+// pour Discord et les autres ; les images sans miniature restent en #onglet/<id>.
+const adresse = image => image.mini ? `/i/${image.id}` : `/#${onglet}/${image.id}`;
+function lireAdresse() {
+  const page = /^\/i\/(\w+)/.exec(location.pathname);
+  // L'onglet d'origine est garde a part : on peut ouvrir une image SFW depuis « Tout ».
+  return page ? [history.state?.onglet || "sfw", page[1]] : location.hash.slice(1).split("/");
+}
 
 // --- Galerie ---
 function afficher(nom) {
@@ -40,7 +50,7 @@ function afficher(nom) {
   vignettes = listes[nom].map((image, i) => {
     const a = document.createElement("a");
     a.className = "vignette";
-    a.href = `#${nom}/${image.id}`;
+    a.href = adresse(image);
     const img = new Image();
     img.alt = `Image ${i + 1}`;
     img.decoding = "async";
@@ -147,12 +157,12 @@ function refermer() {
 
 function aller(pas) {
   const liste = listes[onglet], i = (index + pas + liste.length) % liste.length;
-  history.replaceState(null, "", `#${onglet}/${liste[i].id}`);
+  history.replaceState({ onglet }, "", adresse(liste[i]));
   montrer(i);
 }
 function quitter() {
   if (ouvertIci) return history.back();
-  history.replaceState(null, "", "#" + onglet);
+  history.replaceState(null, "", "/#" + onglet);
   suivreAdresse();
 }
 
@@ -199,9 +209,8 @@ scene.addEventListener("pointercancel", e => {
   grande.style.translate = "";
 });
 
-// --- Adresse : #sfw, #nsfw, #tout, et #sfw/<id> pour une image ---
 function suivreAdresse() {
-  let [nom, id] = location.hash.slice(1).split("/");
+  let [nom, id] = lireAdresse();
   if (!Object.hasOwn(listes, nom)) nom = "sfw";
   if (nom !== "sfw" && !majeur) {
     if (!onglet) afficher("sfw");
@@ -218,16 +227,27 @@ function suivreAdresse() {
   const i = id ? listes[nom].findIndex(image => image.id === id) : -1;
   if (i >= 0) {
     grande.style.translate = "";
+    history.replaceState({ onglet }, "", adresse(listes[nom][i]));
     if (visionneuse.open) montrer(i); else ouvrir(i);
   } else if (visionneuse.open) {
     refermer();
   }
-  if (i < 0) ouvertIci = false;
+  if (i < 0) {
+    ouvertIci = false;
+    history.scrollRestoration = "auto";
+  }
 }
 galerie.addEventListener("click", e => {
-  if (e.target.closest(".vignette") && !e.ctrlKey && !e.metaKey && !e.shiftKey) ouvertIci = true;
+  const vignette = e.target.closest(".vignette");
+  if (!vignette || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  ouvertIci = true;
+  // Au retour, c'est refermer() qui choisit la position, pas le navigateur.
+  history.scrollRestoration = "manual";
+  history.pushState({ onglet }, "", vignette.href);
+  suivreAdresse();
 });
-addEventListener("hashchange", suivreAdresse);
+addEventListener("popstate", suivreAdresse);
 
 for (const a of document.querySelectorAll("[data-onglet]"))
   a.lastElementChild.textContent = listes[a.dataset.onglet].length;
