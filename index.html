@@ -13,9 +13,12 @@
   <link rel="preload" href="titre.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://cdn.imgchest.com">
   <link rel="stylesheet" href="style.css">
-  <script src="sfw.js" defer></script>
-  <script src="nsfw.js" defer></script>
-  <script src="miniatures/index.js" defer></script>
+  <script>
+    // Cloudflare fait garder les .js 4 h aux navigateurs : l'adresse change chaque minute
+    // pour que les ajouts, déplacements et suppressions faits dans l'uploader se voient aussitôt.
+    for (const f of ["sfw.js", "nsfw.js", "miniatures/index.js"])
+      document.write('<script src="' + f + '?v=' + Math.floor(Date.now() / 60000) + '" defer><\/script>');
+  </script>
   <script src="app.js" defer></script>
 </head>
 <body>
