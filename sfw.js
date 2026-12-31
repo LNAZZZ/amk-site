@@ -61,4 +61,5 @@ const sfwImages = {
   "gloupsituski.jpg": "https://cdn.imgchest.com/files/4z9cvx93rj7.jpg",
   "consent.jpg": "https://cdn.imgchest.com/files/6d5285cdd06f.jpg",
   "kawaii.jpg": "https://cdn.imgchest.com/files/73f57aad7328.jpg",
+  "ouijsuiscontent.jpg": "https://cdn.imgchest.com/files/c25e4f4c390f.jpg",
 };
