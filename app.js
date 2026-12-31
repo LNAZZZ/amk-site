@@ -106,6 +106,14 @@ function montrer(i) {
   index = i;
   etatCopie("Copier le lien");
   const liste = listes[onglet], image = liste[i];
+  // Seules les images SFW ont une copie sur ce site, donc un telechargement direct.
+  const telecharger = $(".telecharger");
+  telecharger.hidden = !image.mini;
+  if (image.mini) {
+    const ext = image.url.split(".").pop().replace(/^png$/i, "jpg");
+    telecharger.href = `telecharger/${image.id}.${ext}`;
+    telecharger.download = `AkaMoonKana-${image.id}.${ext}`;
+  }
   $("#compteur").textContent = `${i + 1} / ${liste.length}`;
   grande.alt = `Image ${i + 1}`;
   const vignette = vignettes[i].firstChild;
