@@ -87,7 +87,7 @@ svg { display: block; width: 1.25rem; height: 1.25rem; fill: currentColor; }
 .liens a { padding: 12px; color: var(--doux); transition: color .15s; }
 .liens a:hover { color: var(--texte); }
 
-/* Galerie : app.js place chaque vignette (colonnes, vraies proportions) */
+/* Galerie : app.js place chaque vignette (grille 3:4 recadree) */
 .galerie {
   position: relative;
   flex: 1 0 auto;

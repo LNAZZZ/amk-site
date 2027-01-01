@@ -4,7 +4,7 @@
 
 const $ = s => document.querySelector(s);
 const galerie = $("#galerie"), visionneuse = $("#visionneuse"), grande = $("#grande"), majorite = $("#majorite");
-const RATIO_INCONNU = 3 / 4;
+const RATIO_VIGNETTE = 3 / 4; // toutes les vignettes sont recadrees pareil
 
 const dims = typeof miniatures === "object" ? miniatures : {};
 const preparer = images => Object.values(images).map(url => {
@@ -72,7 +72,8 @@ function afficher(nom) {
   listes[nom].forEach((image, i) => {
     const img = vignettes[i].firstChild;
     if (image.mini) {
-      img.sizes = vignettes[i].style.width;
+      // Une image plus large que la vignette deborde : il lui faut plus de pixels.
+      img.sizes = `calc(${vignettes[i].style.width} * ${Math.max(1, image.ratio / RATIO_VIGNETTE).toFixed(2)})`;
       img.srcset = `${image.mini}-360.webp 360w, ${image.mini}-720.webp 720w`;
     } else img.src = image.url;
   });
@@ -80,22 +81,20 @@ function afficher(nom) {
     a.dataset.onglet === nom ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
 }
 
-// Mosaique : chaque image va dans la colonne la plus courte. Tout est calcule d'avance, rien ne bouge au chargement.
+// Grille reguliere, calculee d'avance : rien ne bouge au chargement.
 let largeurPlacee = 0;
 function placer() {
   const total = largeurPlacee = galerie.clientWidth;
   const espace = total < 600 ? 8 : 16;
   const n = Math.max(2, Math.floor((total + espace) / (260 + espace)));
   const largeur = (total - espace * (n - 1)) / n;
-  const bas = Array(n).fill(0);
-  listes[onglet].forEach((image, i) => {
-    const c = bas.indexOf(Math.min(...bas));
-    const h = largeur / (image.ratio || RATIO_INCONNU);
-    vignettes[i].style.cssText =
-      `width:${largeur.toFixed(2)}px;height:${h.toFixed(2)}px;translate:${(c * (largeur + espace)).toFixed(2)}px ${bas[c].toFixed(2)}px`;
-    bas[c] += h + espace;
+  const hauteur = largeur / RATIO_VIGNETTE;
+  vignettes.forEach((vignette, i) => {
+    const x = (i % n) * (largeur + espace), y = Math.floor(i / n) * (hauteur + espace);
+    vignette.style.cssText =
+      `width:${largeur.toFixed(2)}px;height:${hauteur.toFixed(2)}px;translate:${x.toFixed(2)}px ${y.toFixed(2)}px`;
   });
-  galerie.style.height = Math.max(0, ...bas) + "px";
+  galerie.style.height = Math.ceil(vignettes.length / n) * (hauteur + espace) + "px";
 }
 new ResizeObserver(() => {
   if (onglet && galerie.clientWidth !== largeurPlacee) placer();
@@ -106,12 +105,18 @@ function montrer(i) {
   index = i;
   etatCopie("Copier le lien");
   const liste = listes[onglet], image = liste[i];
-  // Seules les images SFW ont une copie sur ce site, donc un telechargement direct.
-  const telecharger = $(".telecharger");
-  telecharger.hidden = !image.mini;
   // Menu de partage du telephone ou de Windows ; sans lui, il reste « Copier le lien ».
-  partager.hidden = !image.mini || !navigator.share;
-  if (image.mini) {
+  partager.hidden = !navigator.share;
+  // Seules les images SFW ont une copie sur ce site, donc un telechargement direct. Imgchest
+  // l'interdit aux autres sites : pour le reste, on ouvre l'original chez eux, a enregistrer a la main.
+  const telecharger = $(".telecharger");
+  telecharger.lastElementChild.textContent = image.mini ? "Télécharger" : "Original";
+  telecharger.title = image.mini ? "" : "Ouvre l'image chez imgchest : clic droit ou appui long pour l'enregistrer";
+  telecharger.target = image.mini ? "" : "_blank";
+  if (!image.mini) {
+    telecharger.href = image.url;
+    telecharger.removeAttribute("download");
+  } else {
     const ext = image.url.split(".").pop().replace(/^png$/i, "jpg");
     telecharger.href = `telecharger/${image.id}.${ext}`;
     telecharger.download = `AkaMoonKana-${image.id}.${ext}`;
@@ -122,7 +127,7 @@ function montrer(i) {
   // La vignette deja chargee s'affiche tout de suite, l'original la remplace une fois decode.
   const apercu = vignette.complete && vignette.naturalWidth ? vignette : null;
   const ratio = image.ratio || (apercu && apercu.naturalWidth / apercu.naturalHeight);
-  grande.style.setProperty("--ratio", ratio || RATIO_INCONNU);
+  grande.style.setProperty("--ratio", ratio || RATIO_VIGNETTE);
   if (apercu) grande.src = apercu.currentSrc; else grande.removeAttribute("src");
 
   const originale = new Image();
@@ -184,7 +189,7 @@ copier.onclick = async () => {
   minuteur = setTimeout(etatCopie, 2000, "Copier le lien");
 };
 
-// On partage la page de l'image : c'est elle qui porte l'apercu.
+// En SFW, on partage la page /i/<id>, qui porte l'apercu ; en NSFW, le lien en #, sans apercu.
 const partager = $(".partager");
 partager.onclick = () => navigator.share({ title: "AkaMoonKana", url: location.href })
   .catch(e => { if (e.name !== "AbortError") copier.click(); });
