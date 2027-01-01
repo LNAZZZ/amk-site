@@ -63,4 +63,5 @@ const sfwImages = {
   "kawaii.jpg": "https://cdn.imgchest.com/files/73f57aad7328.jpg",
   "ouijsuiscontent.jpg": "https://cdn.imgchest.com/files/c25e4f4c390f.jpg",
   "jalousepetasse.jpg": "https://cdn.imgchest.com/files/f6f286cd2173.jpg",
+  "doublecadeaummh.jpg": "https://cdn.imgchest.com/files/12f9bbc75832.jpg",
 };
