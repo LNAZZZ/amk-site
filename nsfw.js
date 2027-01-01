@@ -48,4 +48,5 @@ const nsfwImages = {
   "LABAISEEEE.jpg": "https://cdn.imgchest.com/files/4jdcveeem54.jpg",
   "soispasgeneemacherie.jpg": "https://cdn.imgchest.com/files/yq9c3gnomp4.jpg",
   "conneitsukiki.jpg": "https://cdn.imgchest.com/files/59274135e785.jpg",
+  "paltemept.jpg": "https://cdn.imgchest.com/files/4nec8kv6k64.jpg",
 };
