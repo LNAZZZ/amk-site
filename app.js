@@ -110,7 +110,6 @@ function montrer(i) {
   // Seules les images SFW ont une copie sur ce site, donc un telechargement direct. Imgchest
   // l'interdit aux autres sites : pour le reste, on ouvre l'original chez eux, a enregistrer a la main.
   const telecharger = $(".telecharger");
-  telecharger.lastElementChild.textContent = image.mini ? "Télécharger" : "Original";
   telecharger.title = image.mini ? "" : "Ouvre l'image chez imgchest : clic droit ou appui long pour l'enregistrer";
   telecharger.target = image.mini ? "" : "_blank";
   if (!image.mini) {
