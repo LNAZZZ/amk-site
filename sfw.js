@@ -23,7 +23,6 @@ const sfwImages = {
   "jecroquedanskiki.jpg": "https://cdn.imgchest.com/files/yrgcngoew54.jpg",
   "jemange.jpg": "https://cdn.imgchest.com/files/y8xcn38dw84.jpg",
   "jemordilletestetons.jpg": "https://cdn.imgchest.com/files/7bwckxonvm7.jpg",
-  "jepeuxaussiouuu.jpg": "https://cdn.imgchest.com/files/yq9c3gno8d4.jpg",
   "jesouffledanssachatte.png": "https://cdn.imgchest.com/files/yrgcngoev54.png",
   "jhnzuqudjzquijdjzq.jpg": "https://cdn.imgchest.com/files/7w6c2loxpgy.jpg",
   "jtebouffeitsukio.jpg": "https://cdn.imgchest.com/files/4z9cvoxlmo7.jpg",
