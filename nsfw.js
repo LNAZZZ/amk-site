@@ -50,4 +50,5 @@ const nsfwImages = {
   "conneitsukiki.jpg": "https://cdn.imgchest.com/files/59274135e785.jpg",
   "paltemept.jpg": "https://cdn.imgchest.com/files/4nec8kv6k64.jpg",
   "itsuki_douche.jpg": "https://cdn.imgchest.com/files/ye3c2a35pl4.jpg",
+  "jepeuxaussiouuu.jpg": "https://cdn.imgchest.com/files/yq9c3gno8d4.jpg",
 };
