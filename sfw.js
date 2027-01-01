@@ -45,7 +45,6 @@ const sfwImages = {
   "ohtoimonamourmesmainsjetedonnerai.png": "https://cdn.imgchest.com/files/46acqkemkr7.png",
   "ouimaitresse.png": "https://cdn.imgchest.com/files/yxkczro9rl7.png",
   "ouioui.jpg": "https://cdn.imgchest.com/files/49zc2wo8wly.jpg",
-  "paltemept.jpg": "https://cdn.imgchest.com/files/4nec8kv6k64.jpg",
   "pedobear.jpg": "https://cdn.imgchest.com/files/7bwckxonw67.jpg",
   "persojendisqueEMILIAAAAjaimeEMILIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.jpg": "https://cdn.imgchest.com/files/7pjcq5oprq7.jpg",
   "pppp.jpg": "https://cdn.imgchest.com/files/7ogcb5n3dgy.jpg",
