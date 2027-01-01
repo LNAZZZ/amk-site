@@ -17,7 +17,6 @@ const sfwImages = {
   "itsugroosee.jpg": "https://cdn.imgchest.com/files/yd5cejld324.jpg",
   "itsugrosbzez.jpg": "https://cdn.imgchest.com/files/yrgcngoe5e4.jpg",
   "itsuki_cute_a_faim.jpg": "https://cdn.imgchest.com/files/7lxcpn2oga7.jpg",
-  "itsuki_douche.jpg": "https://cdn.imgchest.com/files/ye3c2a35pl4.jpg",
   "itsuki_et_itsuki_jr.png": "https://cdn.imgchest.com/files/46acqkemag7.png",
   "itsukikifemmecapable.jpg": "https://cdn.imgchest.com/files/ye3c2a35wl4.jpg",
   "itsukiveut.jpg": "https://cdn.imgchest.com/files/4nec8kv6bx4.jpg",
