@@ -60,4 +60,5 @@ const sfwImages = {
   "ouijsuiscontent.jpg": "https://cdn.imgchest.com/files/c25e4f4c390f.jpg",
   "jalousepetasse.jpg": "https://cdn.imgchest.com/files/f6f286cd2173.jpg",
   "doublecadeaummh.jpg": "https://cdn.imgchest.com/files/12f9bbc75832.jpg",
+  "leseinslaammm.jpg": "https://cdn.imgchest.com/files/0c4e5bb520a7.jpg",
 };
